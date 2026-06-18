@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星露谷物语 - Stardew Valley</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stardew: {
+                            green: '#518c35',
+                            darkGreen: '#3d6b28',
+                            lightGreen: '#7cb342',
+                            brown: '#8b5a2b',
+                            lightBrown: '#c4a35a',
+                            sky: '#87ceeb',
+                            grass: '#90c95c',
+                            wood: '#a0522d',
+                            gold: '#ffd700',
+                        }
+                    },
+                    fontFamily: {
+                        pixel: ['"Press Start 2P"', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .pixel-border {
+                box-shadow: 
+                    inset -4px -4px 0px 0px #00000040,
+                    inset 4px 4px 0px 0px #ffffff40;
+            }
+            .pixel-btn {
+                box-shadow: 
+                    inset -3px -3px 0px 0px #00000060,
+                    inset 3px 3px 0px 0px #ffffff40,
+                    4px 4px 0px 0px #00000080;
+            }
+            .pixel-btn:active {
+                box-shadow: 
+                    inset 3px 3px 0px 0px #00000060,
+                    inset -3px -3px 0px 0px #ffffff40;
+                transform: translate(2px, 2px);
+            }
+            .grass-pattern {
+                background: linear-gradient(180deg, #90c95c 0%, #7cb342 50%, #518c35 100%);
+            }
+            .wood-texture {
+                background: linear-gradient(135deg, #a0522d 0%, #8b5a2b 50%, #6b4423 100%);
+            }
+            .sky-gradient {
+                background: linear-gradient(180deg, #87ceeb 0%, #b0e0e6 50%, #98d8c8 100%);
+            }
+            .pixel-text {
+                text-shadow: 2px 2px 0px #000000;
+            }
+            .float-animation {
+                animation: float 3s ease-in-out infinite;
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+            .sway {
+                animation: sway 4s ease-in-out infinite;
+            }
+            @keyframes sway {
+                0%, 100% { transform: rotate(-2deg); }
+                50% { transform: rotate(2deg); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-stardew-grass min-h-screen">
+    <!-- 像素云朵装饰 -->
+    <div class="fixed top-10 left-10 text-white opacity-80 float-animation z-0">
+        <i class="fa fa-cloud text-6xl"></i>
+    </div>
+    <div class="fixed top-20 right-20 text-white opacity-60 float-animation z-0" style="animation-delay: 1s;">
+        <i class="fa fa-cloud text-5xl"></i>
+    </div>
+    <div class="fixed top-32 left-1/3 text-white opacity-70 float-animation z-0" style="animation-delay: 2s;">
+        <i class="fa fa-cloud text-4xl"></i>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="relative z-50 wood-texture pixel-border">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">🌾</span>
+                    <h1 class="font-pixel text-white text-lg md:text-xl pixel-text">星露谷物语</h1>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#home" class="font-pixel text-white text-xs hover:text-stardew-gold transition-colors pixel-text">首页</a>
+                    <a href="#features" class="font-pixel text-white text-xs hover:text-stardew-gold transition-colors pixel-text">特色</a>
+                    <a href="#seasons" class="font-pixel text-white text-xs hover:text-stardew-gold transition-colors pixel-text">季节</a>
+                    <a href="#villagers" class="font-pixel text-white text-xs hover:text-stardew-gold transition-colors pixel-text">村民</a>
+                    <a href="#farm" class="font-pixel text-white text-xs hover:text-stardew-gold transition-colors pixel-text">农场</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-white text-2xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- 移动端菜单 -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col gap-4">
+                    <a href="#home" class="font-pixel text-white text-xs pixel-text">🏠 首页</a>
+                    <a href="#features" class="font-pixel text-white text-xs pixel-text">✨ 特色</a>
+                    <a href="#seasons" class="font-pixel text-white text-xs pixel-text">🌸 季节</a>
+                    <a href="#villagers" class="font-pixel text-white text-xs pixel-text">👥 村民</a>
+                    <a href="#farm" class="font-pixel text-white text-xs pixel-text">🌱 农场</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="relative sky-gradient py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <!-- 太阳 -->
+            <div class="absolute top-0 right-10 text-yellow-400 float-animation">
+                <i class="fa fa-sun-o text-6xl"></i>
+            </div>
+            
+            <div class="mb-8">
+                <span class="text-8xl md:text-9xl">🏡</span>
+            </div>
+            
+            <h2 class="font-pixel text-stardew-darkGreen text-2xl md:text-2xl mb-5 pixel-text">
+                欢迎来到星露谷
+            </h2>
+            <p class="text-stardew-darkGreen text-lg md:text-xl mb-8 max-w-2xl mx-auto leading-relaxed">
+                逃离城市的喧嚣，继承爷爷的农场，开始全新的田园生活！
+                种植作物、饲养动物、钓鱼采矿，与村民们建立友谊。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="wood-texture font-pixel text-white px-8 py-4 pixel-btn text-xs">
+                    🎮 开始游戏
+                </button>
+                <button class="bg-stardew-green font-pixel text-white px-8 py-4 pixel-btn text-xs">
+                    📖 了解更多
+                </button>
+            </div>
+            
+            <!-- 装饰元素 -->
+            <div class="flex justify-center gap-8 mt-12 text-5xl">
+                <span class="sway">🌽</span>
+                <span class="sway" style="animation-delay: 0.5s;">🥕</span>
+                <span class="sway" style="animation-delay: 1s;">🍅</span>
+                <span class="sway" style="animation-delay: 1.5s;">🌻</span>
+                <span class="sway" style="animation-delay: 2s;">🍓</span>
+            </div>
+        </div>
+        
+        <!-- 草地底部 -->
+        <div class="absolute bottom-0 left-0 right-0 h-20 grass-pattern"></div>
+    </section>
+
+    <!-- 游戏特色 -->
+    <section id="features" class="py-20 bg-stardew-grass relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="font-pixel text-white text-xl md:text-2xl mb-4 pixel-text">🎮 游戏特色</h3>
+                <p class="text-white/80 text-lg">在星露谷中，你可以体验丰富多彩的农场生活</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 特色卡片 1 -->
+                <div class="wood-texture pixel-border p-6 rounded-lg text-center hover:scale-105 transition-transform">
+                    <div class="text-5xl mb-4">🌱</div>
+                    <h4 class="font-pixel text-white text-sm mb-3 pixel-text">种植作物</h4>
+                    <p class="text-white/80 text-sm">根据季节种植各种农作物，收获丰盛的果实！</p>
+                </div>
+                
+                <!-- 特色卡片 2 -->
+                <div class="wood-texture pixel-border p-6 rounded-lg text-center hover:scale-105 transition-transform">
+                    <div class="text-5xl mb-4">🐔</div>
+                    <h4 class="font-pixel text-white text-sm mb-3 pixel-text">饲养动物</h4>
+                    <p class="text-white/80 text-sm">养鸡、养牛、养羊，收集鸡蛋、牛奶和羊毛！</p>
+                </div>
+                
+                <!-- 特色卡片 3 -->
+                <div class="wood-texture pixel-border p-6 rounded-lg text-center hover:scale-105 transition-transform">
+                    <div class="text-5xl mb-4">🎣</div>
+                    <h4 class="font-pixel text-white text-sm mb-3 pixel-text">钓鱼采矿</h4>
+                    <p class="text-white/80 text-sm">在河边钓鱼，深入矿井探索，发现珍贵宝藏！</p>
+                </div>
+                
+                <!-- 特色卡片 4 -->
+                <div class="wood-texture pixel-border p-6 rounded-lg text-center hover:scale-105 transition-transform">
+                    <div class="text-5xl mb-4">💑</div>
+                    <h4 class="font-pixel text-white text-sm mb-3 pixel-text">社交结婚</h4>
+                    <p class="text-white/80 text-sm">与多位村民交友！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 四季系统 -->
+    <section id="seasons" class="py-20 bg-gradient-to-b from-stardew-grass to-stardew-green">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="font-pixel text-white text-xl md:text-2xl mb-4 pixel-text">🌸 四季变换</h3>
+                <p class="text-white/80 text-lg">星露谷每年有四个季节，每个季节都有独特的作物和节日</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 春季 -->
+                <div class="bg-pink-200 pixel-border p-6 rounded-lg text-center">
+                    <div class="text-6xl mb-4">🌸</div>
+                    <h4 class="font-pixel text-pink-700 text-sm mb-3">春季</h4>
+                    <div class="flex justify-center gap-2 mb-4 text-2xl">
+                        🌷🍓🥔🌱
+                    </div>
+                    <p class="text-pink-800 text-sm">花舞节 • 复活节<br>草莓、菜花、郁金香</p>
+                </div>
+                
+                <!-- 夏季 -->
+                <div class="bg-yellow-200 pixel-border p-6 rounded-lg text-center">
+                    <div class="text-6xl mb-4">☀️</div>
+                    <h4 class="font-pixel text-yellow-700 text-sm mb-3">夏季</h4>
+                    <div class="flex justify-center gap-2 mb-4 text-2xl">
+                        🌽🍅🌶️🍉
+                    </div>
+                    <p class="text-yellow-800 text-sm">夏威夷宴会 • 月光水母<br>玉米、番茄、辣椒</p>
+                </div>
+                
+                <!-- 秋季 -->
+                <div class="bg-orange-200 pixel-border p-6 rounded-lg text-center">
+                    <div class="text-6xl mb-4">🍂</div>
+                    <h4 class="font-pixel text-orange-700 text-sm mb-3">秋季</h4>
+                    <div class="flex justify-center gap-2 mb-4 text-2xl">
+                        🎃🍇🍎🌾
+                    </div>
+                    <p class="text-orange-800 text-sm">星露谷展览会 • 万灵节<br>南瓜、葡萄、苹果</p>
+                </div>
+                
+                <!-- 冬季 -->
+                <div class="bg-blue-200 pixel-border p-6 rounded-lg text-center">
+                    <div class="text-6xl mb-4">❄️</div>
+                    <h4 class="font-pixel text-blue-700 text-sm mb-3">冬季</h4>
+                    <div class="flex justify-center gap-2 mb-4 text-2xl">
+                        🎄🎁⛄🎿
+                    </div>
+                    <p class="text-blue-800 text-sm">冰雪节 • 星落节 • 夜市<br>钓鱼、采矿、装修房屋</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 可结婚村民 -->
+    <section id="villagers" class="py-20 wood-texture relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="font-pixel text-white text-xl md:text-2xl mb-4 pixel-text">👥 鹈鹕镇村民</h3>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- 男性角色 -->
+                <div class="bg-stardew-lightBrown pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👨‍🌾</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">亚力克斯</h5>
+                    <p class="text-white/70 text-xs mt-1">🏈 运动爱好者</p>
+                </div>
+                
+                <div class="bg-stardew-lightBrown pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👨‍🔬</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">哈维</h5>
+                    <p class="text-white/70 text-xs mt-1">✈️ 医生飞行员</p>
+                </div>
+                
+                <div class="bg-stardew-lightBrown pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👨‍🎨</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">艾利欧特</h5>
+                    <p class="text-white/70 text-xs mt-1">📝 作家诗人</p>
+                </div>
+                
+                <div class="bg-stardew-lightBrown pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">🧑‍🎤</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">山姆</h5>
+                    <p class="text-white/70 text-xs mt-1">🎸 音乐少年</p>
+                </div>
+                
+                <div class="bg-stardew-lightBrown pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">🧑‍💻</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">塞巴斯蒂安</h5>
+                    <p class="text-white/70 text-xs mt-1">🖥️ 程序员</p>
+                </div>
+                
+                <div class="bg-stardew-lightBrown pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👨‍🍳</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">谢恩</h5>
+                    <p class="text-white/70 text-xs mt-1">🐔 养鸡达人</p>
+                </div>
+                
+                <!-- 女性角色 -->
+                <div class="bg-pink-300 pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👩‍🌾</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">阿比盖尔</h5>
+                    <p class="text-white/70 text-xs mt-1">⚔️ 冒险少女</p>
+                </div>
+                
+                <div class="bg-pink-300 pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👩‍🔬</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">玛鲁</h5>
+                    <p class="text-white/70 text-xs mt-1">🔧 工程师</p>
+                </div>
+                
+                <div class="bg-pink-300 pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👩‍🎨</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">莉亚</h5>
+                    <p class="text-white/70 text-xs mt-1">🎨 艺术家</p>
+                </div>
+                
+                <div class="bg-pink-300 pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👧</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">潘妮</h5>
+                    <p class="text-white/70 text-xs mt-1">📚 家庭教师</p>
+                </div>
+                
+                <div class="bg-pink-300 pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">👩‍🍳</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">海莉</h5>
+                    <p class="text-white/70 text-xs mt-1">📸 摄影师</p>
+                </div>
+                
+                <div class="bg-pink-300 pixel-border p-4 rounded-lg text-center hover:scale-110 transition-transform cursor-pointer">
+                    <div class="text-4xl mb-2">🧑‍🌾</div>
+                    <h5 class="font-pixel text-white text-xs pixel-text">艾米丽</h5>
+                    <p class="text-white/70 text-xs mt-1">💃 舞者</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 农场类型 -->
+    <section id="farm" class="py-20 grass-pattern">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h3 class="font-pixel text-white text-xl md:text-2xl mb-4 pixel-text">🏡 选择你的农场</h3>
+                <p class="text-white/80 text-lg">七种不同类型的农场地图，各有特色和优势</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white/90 pixel-border p-6 rounded-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🌾</span>
+                        <h4 class="font-pixel text-stardew-green text-sm">标准农场</h4>
+                    </div>
+                    <p class="text-gray-700 text-sm">最适合农业的地图，拥有大片开阔的种植空间</p>
+                </div>
+                
+                <div class="bg-white/90 pixel-border p-6 rounded-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🎣</span>
+                        <h4 class="font-pixel text-blue-600 text-sm">河边农场</h4>
+                    </div>
+                    <p class="text-gray-700 text-sm">被河流环绕，钓鱼便利，但种植空间较小</p>
+                </div>
+                
+                <div class="bg-white/90 pixel-border p-6 rounded-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">⛰️</span>
+                        <h4 class="font-pixel text-gray-600 text-sm">森林农场</h4>
+                    </div>
+                    <p class="text-gray-700 text-sm">大量硬木树桩，四季可觅食，有独特物品</p>
+                </div>
+                
+                <div class="bg-white/90 pixel-border p-6 rounded-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🏔️</span>
+                        <h4 class="font-pixel text-stone-600 text-sm">山顶农场</h4>
+                    </div>
+                    <p class="text-gray-700 text-sm">包含矿洞，采矿方便，地形起伏不平</p>
+                </div>
+                
+                <div class="bg-white/90 pixel-border p-6 rounded-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🏜️</span>
+                        <h4 class="font-pixel text-yellow-600 text-sm">荒野农场</h4>
+                    </div>
+                    <p class="text-gray-700 text-sm">夜晚会刷怪，适合喜欢战斗和冒险的玩家</p>
+                </div>
+                
+                <div class="bg-white/90 pixel-border p-6 rounded-lg">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-3xl">🏝️</span>
+                        <h4 class="font-pixel text-cyan-600 text-sm">沙滩农场</h4>
+                    </div>
+                    <p class="text-gray-700 text-sm">广阔沙滩，大量钓鱼点，可收集贝壳</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部CTA -->
+    <section class="py-16 sky-gradient text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-6xl mb-6">🌙✨🌟</div>
+            <h3 class="font-pixel text-stardew-darkGreen text-xl md:text-2xl mb-6 pixel-text">
+                开始你的农场生活吧！
+            </h3>
+            <p class="text-stardew-darkGreen text-lg mb-8">
+                在星露谷，每一天都是新的开始。种植希望，收获幸福！
+            </p>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="wood-texture py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center">
+                <div class="text-4xl mb-4">🌻🏡🌾</div>
+                <h4 class="font-pixel text-white text-lg mb-4 pixel-text">星露谷物语</h4>
+                <p class="text-white/70 mb-6">Stardew Valley © ConcernedApe</p>
+                <div class="flex justify-center gap-6 text-white text-2xl mb-8">
+                    <a href="#" class="hover:text-stardew-gold transition-colors"><i class="fa fa-steam-square"></i></a>
+                    <a href="#" class="hover:text-stardew-gold transition-colors"><i class="fa fa-gamepad"></i></a>
+                    <a href="#" class="hover:text-stardew-gold transition-colors"><i class="fa fa-twitter"></i></a>
+                    <a href="#" class="hover:text-stardew-gold transition-colors"><i class="fa fa-youtube-play"></i></a>
+                </div>
+                <p class="text-white/50 text-sm">
+                    本页面为gyx制作的主题网页，非官方网站
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // 随机飘落的叶子效果
+        function createLeaf() {
+            const leaf = document.createElement('div');
+            leaf.innerHTML = ['🍂', '🍃', '🌸', '✨'][Math.floor(Math.random() * 4)];
+            leaf.style.cssText = `
+                position: fixed;
+                font-size: ${Math.random() * 20 + 15}px;
+                left: ${Math.random() * 100}vw;
+                top: -50px;
+                z-index: 1;
+                pointer-events: none;
+                animation: fall ${Math.random() * 5 + 8}s linear forwards;
+                opacity: ${Math.random() * 0.5 + 0.5};
+            `;
+            document.body.appendChild(leaf);
+            
+            setTimeout(() => leaf.remove(), 13000);
+        }
+
+        // 添加飘落动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(110vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 每2秒生成一个装饰元素
+        setInterval(createLeaf, 2000);
+    </script>
+</body>
+</html>
